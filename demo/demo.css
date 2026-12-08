@@ -134,6 +134,13 @@ footer a:hover { text-decoration: underline; }
   .nav, main, footer { width: calc(100% - 24px); }
   .nav { padding: 11px 13px; gap: 12px; }
   .languages { flex-wrap: wrap; gap: 8px; }
+  .hero { margin-block: 24px 19px; gap: 14px; }
+  .lead { margin-top: 9px; }
+  .example { padding: 12px; }
+  .example-inner { padding: 10px; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; min-width: 0; min-height: 40px; padding: 7px 4px; white-space: normal; line-height: 1.2; font-size: .83rem; }
+  #demo-voices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr)); }
   .menu-deals .menu-list, .integration-grid { grid-template-columns: 1fr; }
   .menu-categories { columns: 1; }
 }
