@@ -1,58 +1,77 @@
+"use strict";
+
 const API = "https://natalia-voice.onrender.com";
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const COPY = {
+  es: {
+    agentLanguage: "Idioma de la llamada", siteLanguage: "Sitio", heroStart: "Llama a",
+    heroDescription: "Natalia atiende el teléfono y registra pedidos, citas o solicitudes en los sistemas que ya usa tu equipo.",
+    restaurantDescription: "Pregunta por el menú o haz un pedido de prueba.",
+    liveTab: "Llamada en vivo", menuTab: "Menú", integrationsTab: "Integraciones", tabList: "Demo en vivo",
+    wakeTitle: "Inicia la demo", wakeDescription: "El servicio puede tardar alrededor de un minuto en arrancar.", wakeButton: "Iniciar demo",
+    voiceTitle: "Elige una voz", voiceDescription: "Escucha las muestras y elige quién contestará.", play: "Escuchar", stop: "Detener",
+    callTitle: "Llama a Natalia", phoneHelp: "Cuando la voz esté lista, llama al número de la demo.", call: "Llamar al", retry: "Reintentar",
+    international: "Número de prueba de México. Tu operador puede cobrar la llamada internacional.",
+    starting: "Iniciando la demo…", ready: "La demo está lista.", wakeError: "La demo está tardando más de lo habitual. Intenta otra vez.",
+    sampleError: "No se pudo reproducir la muestra. Intenta otra vez.", voiceError: "Por ahora no hay voces disponibles en este idioma.",
+    saving: "Aplicando la voz…", callReady: "La voz seleccionada está lista para las llamadas nuevas.", selectionError: "No se pudo aplicar la voz.",
+    menuKicker: "Menú de la casa", menuDescription: "Precios en pesos mexicanos", packages: "Paquetes", unavailable: "Agotado",
+    pizza: "Pizzas", alitas: "Alitas", refresco: "Bebidas", extra: "Acompañamientos", postre: "Postres",
+    integrationsStart: "¿Qué pasa", during: "durante", integrationsJoin: "y", after: "después", integrationsEnd: "de la llamada?",
+    duringHeading: "Durante la llamada", afterHeading: "Después de la llamada", voiceWorkTitle: "Atención y confirmación",
+    voiceWorkDescription: "Natalia consulta el menú, responde preguntas y lee el pedido completo antes de confirmar.",
+    posTitle: "Punto de venta", posDescription: "En esta demo, el pedido confirmado queda registrado en un punto de venta de prueba.",
+    crmTitle: "CRM y base de datos", crmDescription: "Conecta el sistema de tu equipo para guardar los datos y el resumen de cada llamada.",
+    messagingTitle: "WhatsApp y correo", messagingDescription: "Envía confirmaciones al cliente o avisos al equipo cuando termine la llamada.",
+    calendarTitle: "Calendario", calendarDescription: "Con una agenda conectada, puede consultar horarios y reservar citas o devoluciones de llamada.",
+    learnMore: "Conoce qué puede hacer Natalia ↗",
+  },
   en: {
     agentLanguage: "Call language", siteLanguage: "Site", heroStart: "Call",
     heroDescription: "Natalia is an AI receptionist that answers calls and records orders, appointments or enquiries in the tools you already use.",
-    restaurantDescription: "Try a restaurant call. Ask about the menu or place a test order.",
+    restaurantDescription: "Ask about the menu or place a test order.",
     liveTab: "Live call", menuTab: "Menu", integrationsTab: "Integrations", tabList: "Live demo",
     wakeTitle: "Start the demo", wakeDescription: "The service may take about a minute to start.", wakeButton: "Start demo",
-    voiceTitle: "Choose a voice", voiceDescription: "Play a sample before you call.", voiceLabel: "Voice", preview: "Play sample", stop: "Stop sample",
-    callTitle: "Call Natalia", phoneLabel: "Your calling number",
-    phoneHelp: "Enter the number you’ll call from, with the country code. This matches your language and voice to the incoming call.",
-    prepare: "Get ready to call", preparing: "Getting your call ready…", call: "Call",
+    voiceTitle: "Choose a voice", voiceDescription: "Play a sample and choose who will answer.", play: "Play", stop: "Stop",
+    callTitle: "Call Natalia", phoneHelp: "When the voice is ready, call the demo number.", call: "Call", retry: "Try again",
     international: "Mexican test number. Your carrier may charge for an international call.",
-    starting: "Starting the demo…", ready: "The demo is ready.", wakeError: "The demo is taking longer than expected. Try again in a moment.",
-    sampleError: "This sample couldn’t play. Try again.", voiceError: "Voices for this language are unavailable at the moment.",
-    invalidPhone: "Enter your number in international format, for example +41 79 123 45 67.",
-    reservationReady: "Call from the number you entered. Your selection is held for up to ten minutes.",
-    reservationError: "Couldn’t prepare the call. Try again.", expired: "Your selection expired. Prepare the call again.",
-    menuTitle: "Lobos Pizza menu", menuDescription: "The same catalogue Natalia uses in the call. Prices are in Mexican pesos.",
-    loadMenu: "Load menu", loadingMenu: "Loading the menu…", menuError: "Couldn’t load the menu. Try again.",
-    packages: "Pizza deals", items: "Individual items", unavailable: "Currently unavailable",
-    integrationsTitle: "What happens after the call?", posTitle: "Point of sale", crmTitle: "CRM and database",
-    messagingTitle: "WhatsApp and email", calendarTitle: "Calendar", learnMore: "See what Natalia can do ↗",
-    posDescription: "In this demo, Natalia checks the menu, reads back the order and records it in a test point of sale after you confirm.",
-    crmDescription: "Connect Natalia to the CRM or database your team uses for customer details and call summaries.",
-    messagingDescription: "Connect WhatsApp or email for customer confirmations and team notifications.",
-    calendarDescription: "Connect a calendar so Natalia can check availability and book appointments or callbacks.",
+    starting: "Starting the demo…", ready: "The demo is ready.", wakeError: "The demo is taking longer than usual. Try again.",
+    sampleError: "The sample couldn’t play. Try again.", voiceError: "Voices for this language are unavailable right now.",
+    saving: "Applying the voice…", callReady: "The selected voice is ready for new calls.", selectionError: "Couldn’t apply the selected voice.",
+    menuKicker: "House menu", menuDescription: "Prices in Mexican pesos", packages: "Pizza deals", unavailable: "Sold out",
+    pizza: "Pizzas", alitas: "Chicken wings", refresco: "Drinks", extra: "Sides", postre: "Desserts",
+    integrationsStart: "What happens", during: "during", integrationsJoin: "and", after: "after", integrationsEnd: "the call?",
+    duringHeading: "During the call", afterHeading: "After the call", voiceWorkTitle: "Answering and confirming",
+    voiceWorkDescription: "Natalia checks the menu, answers questions and reads back the order for confirmation.",
+    posTitle: "Point of sale", posDescription: "In this demo, Natalia enters the confirmed order into a test point of sale.",
+    crmTitle: "CRM and database", crmDescription: "Connect your team’s system to save customer details and a call summary.",
+    messagingTitle: "WhatsApp and email", messagingDescription: "Send a customer confirmation or notify your team when the call ends.",
+    calendarTitle: "Calendar", calendarDescription: "When a calendar is connected, Natalia can check availability and book appointments or callbacks.",
+    learnMore: "See what Natalia can do ↗",
   },
   it: {
     agentLanguage: "Lingua della chiamata", siteLanguage: "Sito", heroStart: "Chiama",
     heroDescription: "Natalia è una receptionist AI che risponde al telefono e registra ordini, appuntamenti e richieste negli strumenti che usi già.",
-    restaurantDescription: "Prova una chiamata al ristorante. Chiedi il menu o fai un ordine di prova.",
+    restaurantDescription: "Chiedi il menu o fai un ordine di prova.",
     liveTab: "Chiamata dal vivo", menuTab: "Menu", integrationsTab: "Integrazioni", tabList: "Demo dal vivo",
     wakeTitle: "Avvia la demo", wakeDescription: "L’avvio può richiedere circa un minuto.", wakeButton: "Avvia la demo",
-    voiceTitle: "Scegli una voce", voiceDescription: "Ascolta un’anteprima prima di chiamare.", voiceLabel: "Voce", preview: "Ascolta", stop: "Interrompi",
-    callTitle: "Chiama Natalia", phoneLabel: "Il numero da cui chiamerai",
-    phoneHelp: "Inserisci il numero da cui chiamerai, compreso il prefisso internazionale. Natalia userà la lingua e la voce che hai scelto.",
-    prepare: "Prepara la chiamata", preparing: "Preparazione della chiamata…", call: "Chiama",
+    voiceTitle: "Scegli una voce", voiceDescription: "Ascolta le anteprime e scegli chi risponderà.", play: "Ascolta", stop: "Interrompi",
+    callTitle: "Chiama Natalia", phoneHelp: "Quando la voce è pronta, chiama il numero della demo.", call: "Chiama", retry: "Riprova",
     international: "Numero di prova messicano. Il tuo operatore potrebbe applicare la tariffa internazionale.",
     starting: "Avvio della demo…", ready: "La demo è pronta.", wakeError: "L’avvio sta richiedendo più tempo. Riprova tra poco.",
     sampleError: "Impossibile riprodurre l’anteprima. Riprova.", voiceError: "Le voci per questa lingua non sono disponibili al momento.",
-    invalidPhone: "Inserisci il numero in formato internazionale, ad esempio +41 79 123 45 67.",
-    reservationReady: "Chiama dal numero che hai inserito. La selezione resta valida per dieci minuti.",
-    reservationError: "Impossibile preparare la chiamata. Riprova.", expired: "La selezione è scaduta. Prepara di nuovo la chiamata.",
-    menuTitle: "Menu di Lobos Pizza", menuDescription: "Lo stesso menu che Natalia consulta durante la chiamata. I prezzi sono in pesos messicani.",
-    loadMenu: "Carica il menu", loadingMenu: "Caricamento del menu…", menuError: "Impossibile caricare il menu. Riprova.",
-    packages: "Menu pizza", items: "Prodotti singoli", unavailable: "Al momento non disponibile",
-    integrationsTitle: "Cosa succede dopo la chiamata?", posTitle: "Sistema di cassa", crmTitle: "CRM e database",
-    messagingTitle: "WhatsApp ed email", calendarTitle: "Calendario", learnMore: "Scopri cosa può fare Natalia ↗",
-    posDescription: "Nella demo, Natalia consulta il menu, riepiloga l’ordine e lo registra in un sistema di cassa di prova dopo la conferma.",
-    crmDescription: "Collega Natalia al CRM o al database che usi per i dati dei clienti e i riepiloghi delle chiamate.",
-    messagingDescription: "Collega WhatsApp o l’email per inviare conferme ai clienti e notifiche al team.",
-    calendarDescription: "Collega un calendario per verificare la disponibilità e prenotare appuntamenti o richiami.",
+    saving: "Impostazione della voce…", callReady: "La voce scelta è pronta per le nuove chiamate.", selectionError: "Impossibile impostare la voce.",
+    menuKicker: "Menu della casa", menuDescription: "Prezzi in pesos messicani", packages: "Menu pizza", unavailable: "Esaurito",
+    pizza: "Pizze", alitas: "Alette di pollo", refresco: "Bevande", extra: "Contorni", postre: "Dolci",
+    integrationsStart: "Cosa succede", during: "durante", integrationsJoin: "e", after: "dopo", integrationsEnd: "la chiamata?",
+    duringHeading: "Durante la chiamata", afterHeading: "Dopo la chiamata", voiceWorkTitle: "Risposta e conferma",
+    voiceWorkDescription: "Natalia consulta il menu, risponde alle domande e riepiloga l’ordine prima di confermarlo.",
+    posTitle: "Sistema di cassa", posDescription: "Nella demo, Natalia inserisce l’ordine confermato in un sistema di cassa di prova.",
+    crmTitle: "CRM e database", crmDescription: "Collega il sistema del tuo team per salvare i dati dei clienti e il riepilogo delle chiamate.",
+    messagingTitle: "WhatsApp ed email", messagingDescription: "Invia una conferma al cliente o una notifica al team al termine della chiamata.",
+    calendarTitle: "Calendario", calendarDescription: "Con un calendario collegato, Natalia verifica la disponibilità e prenota appuntamenti o richiami.",
+    learnMore: "Scopri cosa può fare Natalia ↗",
   },
 };
 
@@ -84,77 +103,75 @@ const PACKAGE_NAMES = {
   "pkg-7": ["Big party", "Grande festa"], "pkg-8": ["Vegetarian", "Vegetariano"],
 };
 
-let siteLanguage = params.get("lang") === "it" || (!params.has("lang") && navigator.language.startsWith("it")) ? "it" : "en";
+
+const LOCALES = { es: "es-MX", en: "en-GB", it: "it-IT" };
+let siteLanguage = Object.hasOwn(LOCALES, params.get("lang")) ? params.get("lang") : "es";
 let agentLanguage = params.get("voice") === "it" || (!params.has("voice") && siteLanguage === "it") ? "it" : "es";
 const selectedVoice = { es: "natalia", it: "it-1" };
 let backend;
 let waking;
 let wakeStatus = "";
-let catalog;
-let menuStatus = "";
 let voiceStatus = "";
 let callStatus = "";
-let callBusy = false;
-let reservation;
-let expiryTimer;
-let audio;
+let phone;
+let selectionNumber = 0;
+let selections = Promise.resolve();
+let lastMenuLanguage;
 
 const text = key => COPY[siteLanguage][key] ?? "";
-const voiceName = (label, key) => /^voz-\d+$/.test(key)
-  ? (siteLanguage === "it" ? "Voce " : "Voice ") + key.slice(4)
-  : key === "natalia" ? "Natalia" : label;
+const voiceName = ({ label, key }) => {
+  if (key === "natalia") return "Natalia";
+  const number = key.match(/^(?:voz|it)-(\d+)$/)?.[1];
+  return number ? `${{ es: "Voz", en: "Voice", it: "Voce" }[siteLanguage]} ${number}` : label;
+};
+
+const picker = new VoicePicker(byId("demo-voices"), {
+  labels: () => ({ play: text("play"), stop: text("stop") }),
+  fetchSample: (language, voice) => fetch(`${API}/demo/public/sample?${new URLSearchParams({ language, voice })}`, {
+    signal: AbortSignal.timeout(15000),
+  }),
+  onSelect: voice => {
+    selectedVoice[agentLanguage] = voice;
+    applyVoice();
+  },
+  onError: () => {
+    voiceStatus = "sampleError";
+    render();
+  },
+});
 
 function render() {
   document.documentElement.lang = siteLanguage;
-  document.title = siteLanguage === "it" ? "Prova Natalia dal vivo | Natem" : "Try Natalia live | Natem";
+  document.title = { es: "Prueba a Natalia en vivo", en: "Try Natalia live", it: "Prova Natalia dal vivo" }[siteLanguage] + " | Natem";
   byId("site-language").value = siteLanguage;
   document.querySelectorAll("[data-copy]").forEach(node => { node.textContent = text(node.dataset.copy); });
   document.querySelector("[role=tablist]").setAttribute("aria-label", text("tabList"));
   document.querySelectorAll("input[name=agent-language]").forEach(input => { input.checked = input.value === agentLanguage; });
-  const sampleQuestion = byId("sample-question");
-  sampleQuestion.lang = agentLanguage;
-  sampleQuestion.textContent = agentLanguage === "it" ? "«Quanto costa il pacchetto numero uno?»" : "«¿Cuánto cuesta el paquete número uno?»";
+  const example = byId("sample-question");
+  example.lang = agentLanguage;
+  example.textContent = agentLanguage === "it" ? "«Quanto costa il pacchetto numero uno?»" : "«¿Cuánto cuesta el paquete número uno?»";
 
   const voices = backend?.voices[agentLanguage] ?? [];
   if (voices.length && !voices.some(({ key }) => key === selectedVoice[agentLanguage])) {
     selectedVoice[agentLanguage] = voices[0].key;
   }
-  const voice = byId("voice");
-  voice.setAttribute("aria-label", text("voiceLabel"));
-  const nextOptions = voices.map(({ key, label }) => new Option(voiceName(label, key), key, false, key === selectedVoice[agentLanguage]));
-  voice.replaceChildren(...nextOptions);
-  byId("wake").disabled = Boolean(waking || backend);
+  picker.setVoices(agentLanguage, voices.map(voice => ({ key: voice.key, label: voiceName(voice) })), selectedVoice[agentLanguage]);
+  byId("wake").disabled = Boolean(waking);
   byId("wake").hidden = Boolean(backend);
+  byId("wake-help").hidden = Boolean(backend);
   byId("backend-status").textContent = text(wakeStatus);
-  voice.disabled = !voices.length;
-  byId("preview").disabled = !voices.length;
-  byId("preview").textContent = text(audio ? "stop" : "preview");
   byId("voice-status").textContent = text(voiceStatus || (backend && !voices.length ? "voiceError" : ""));
-  byId("caller").disabled = !voices.length;
-  byId("prepare").disabled = !voices.length || callBusy;
-  byId("prepare").textContent = text(callBusy ? "preparing" : "prepare");
   byId("call-status").textContent = text(callStatus);
-  byId("dial").hidden = !reservation;
-  if (reservation) {
-    const target = byId("phone-link");
-    target.href = `tel:${reservation.phone}`;
-    target.textContent = `${text("call")} ${reservation.phone.replace(/^(\+52)(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}`;
+  byId("retry-voice").hidden = callStatus !== "selectionError";
+  byId("dial").hidden = !phone;
+  if (phone) {
+    byId("phone-link").href = `tel:${phone}`;
+    byId("phone-link").textContent = `${text("call")} ${phone.replace(/^(\+52)(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}`;
   }
-  byId("menu-load").disabled = menuStatus === "loadingMenu";
-  byId("menu-load").hidden = Boolean(catalog);
-  byId("menu-status").textContent = text(menuStatus);
-  if (catalog) renderMenu();
-}
-
-function stopSample() {
-  if (audio) audio.pause();
-  audio = undefined;
-}
-
-function clearReservation(status = "") {
-  clearTimeout(expiryTimer);
-  reservation = undefined;
-  callStatus = status;
+  if (siteLanguage !== lastMenuLanguage) {
+    lastMenuLanguage = siteLanguage;
+    renderMenu();
+  }
 }
 
 async function fetchJson(route, options) {
@@ -169,42 +186,72 @@ async function waitForBackend() {
     try {
       const status = await fetchJson("/demo/public");
       if (status.ready) return status;
-    } catch { /* A sleeping service may time out before it is ready. */ }
+    } catch { /* Cold starts may time out until the server is ready. */ }
     await new Promise(resolve => setTimeout(resolve, 2500));
   }
   throw new Error("wake timeout");
 }
 
-function ensureBackend() {
-  if (backend) return Promise.resolve(backend);
-  if (waking) return waking;
+function wake() {
+  if (backend || waking) return;
   wakeStatus = "starting";
   waking = waitForBackend()
     .then(status => {
       backend = status;
       wakeStatus = "ready";
-      return status;
+      render();
+      applyVoice();
     })
-    .catch(error => {
-      wakeStatus = "wakeError";
-      throw error;
-    })
+    .catch(() => { wakeStatus = "wakeError"; })
     .finally(() => {
       waking = undefined;
       render();
     });
   render();
-  return waking;
+}
+
+function applyVoice() {
+  voiceStatus = "";
+  phone = undefined;
+  const language = agentLanguage;
+  const voice = selectedVoice[language];
+  const number = ++selectionNumber;
+  if (!backend?.voices[language].some(item => item.key === voice)) {
+    callStatus = "";
+    render();
+    return;
+  }
+
+  callStatus = "saving";
+  render();
+  selections = selections.then(async () => {
+    if (number !== selectionNumber) return;
+    try {
+      const result = await fetchJson("/demo/public/selection", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ language, voice }),
+      });
+      if (number !== selectionNumber) return;
+      if (!/^\+[1-9]\d{6,14}$/.test(result.phone)) throw new Error("no_phone");
+      phone = result.phone;
+      callStatus = "callReady";
+    } catch {
+      if (number !== selectionNumber) return;
+      callStatus = "selectionError";
+    }
+    render();
+  });
+}
+
+function localName(product) {
+  if (siteLanguage === "es") return product[1];
+  return PRODUCT_NAMES[product[0]]?.[siteLanguage === "it" ? 1 : 0] ?? product[1];
 }
 
 function formatPrice(price) {
-  return new Intl.NumberFormat(siteLanguage === "it" ? "it-IT" : "en-GB", {
-    style: "currency", currency: "MXN", currencyDisplay: "code", minimumFractionDigits: 0,
+  return new Intl.NumberFormat(LOCALES[siteLanguage], {
+    style: "currency", currency: "MXN", maximumFractionDigits: 2, minimumFractionDigits: 0, currencyDisplay: "narrowSymbol",
   }).format(price);
-}
-
-function productName(product) {
-  return PRODUCT_NAMES[product.id]?.[siteLanguage === "it" ? 1 : 0] ?? product.name;
 }
 
 function menuGroup(title, items) {
@@ -219,10 +266,13 @@ function menuGroup(title, items) {
     item.className = "menu-item";
     const row = document.createElement("div");
     const label = document.createElement("span");
+    const rule = document.createElement("span");
+    rule.className = "menu-price-rule";
+    rule.setAttribute("aria-hidden", "true");
     const priceLabel = document.createElement("strong");
     label.textContent = name;
     priceLabel.textContent = formatPrice(price);
-    row.append(label, priceLabel);
+    row.append(label, rule, priceLabel);
     item.append(row);
     if (details || !available) {
       const description = document.createElement("p");
@@ -236,31 +286,29 @@ function menuGroup(title, items) {
 }
 
 function renderMenu() {
-  const products = new Map(catalog.products.map(product => [product.id, product]));
-  const packages = catalog.packages.map(pkg => ({
-    ...pkg,
-    name: PACKAGE_NAMES[pkg.id] ? `${siteLanguage === "it" ? "Menu" : "Deal"} ${pkg.id.slice(4)} · ${PACKAGE_NAMES[pkg.id][siteLanguage === "it" ? 1 : 0]}` : pkg.name,
-    details: pkg.includes.map(part => {
-      const product = products.get(part.productId);
-      return product ? `${part.quantity} × ${productName(product)}` : "";
-    }).filter(Boolean).join(", "),
-  }));
-  const items = catalog.products.map(product => ({ ...product, name: productName(product) }));
-  byId("menu").replaceChildren(menuGroup("packages", packages), menuGroup("items", items));
-}
-
-async function loadMenu() {
-  if (catalog || menuStatus === "loadingMenu") return;
-  menuStatus = "loadingMenu";
-  render();
-  try {
-    await ensureBackend();
-    catalog = await fetchJson("/catalog");
-    menuStatus = "";
-  } catch {
-    menuStatus = "menuError";
-  }
-  render();
+  const products = new Map(window.LOBOS_MENU.products.map(product => [product[0], product]));
+  const deals = window.LOBOS_MENU.packages.map(([id, name, price, includes, available]) => {
+    const translated = PACKAGE_NAMES[id];
+    return {
+      name: siteLanguage !== "es" && translated
+        ? `${siteLanguage === "it" ? "Menu" : "Deal"} ${id.slice(4)} · ${translated[siteLanguage === "it" ? 1 : 0]}` : name,
+      price, available,
+      details: includes.map(([productId, number]) => {
+        const product = products.get(productId);
+        return product ? `${number} × ${localName(product)}` : "";
+      }).filter(Boolean).join(" · "),
+    };
+  });
+  const groups = ["pizza", "alitas", "refresco", "extra", "postre"].map(category => menuGroup(category,
+    window.LOBOS_MENU.products.filter(product => product[3] === category)
+      .map(product => ({ name: localName(product), price: product[2], available: product[4] })),
+  ));
+  const packages = menuGroup("packages", deals);
+  packages.classList.add("menu-deals");
+  const items = document.createElement("div");
+  items.className = "menu-categories";
+  items.append(...groups);
+  byId("menu").replaceChildren(packages, items);
 }
 
 byId("site-language").addEventListener("change", event => {
@@ -269,87 +317,11 @@ byId("site-language").addEventListener("change", event => {
 });
 document.querySelectorAll("input[name=agent-language]").forEach(input => input.addEventListener("change", () => {
   agentLanguage = input.value;
-  stopSample();
-  voiceStatus = "";
-  clearReservation();
   render();
+  applyVoice();
 }));
-byId("wake").addEventListener("click", () => ensureBackend().catch(() => {}));
-byId("voice").addEventListener("change", event => {
-  stopSample();
-  voiceStatus = "";
-  selectedVoice[agentLanguage] = event.target.value;
-  clearReservation();
-  render();
-});
-byId("preview").addEventListener("click", async () => {
-  voiceStatus = "";
-  if (audio) {
-    stopSample();
-    render();
-    return;
-  }
-  const query = new URLSearchParams({ language: agentLanguage, voice: selectedVoice[agentLanguage] });
-  const preview = new Audio(`${API}/demo/public/sample?${query}`);
-  audio = preview;
-  preview.onended = () => {
-    if (audio === preview) stopSample();
-    render();
-  };
-  render();
-  try {
-    await preview.play();
-  } catch {
-    if (audio !== preview) return;
-    stopSample();
-    voiceStatus = "sampleError";
-    render();
-  }
-});
-
-function callingNumber() {
-  return byId("caller").value.trim().replace(/[\s().-]/g, "").replace(/^00/, "+");
-}
-
-byId("caller").addEventListener("input", () => {
-  clearReservation();
-  render();
-});
-byId("call-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (callBusy || !backend) return;
-  const caller = callingNumber();
-  if (!/^\+[1-9]\d{6,14}$/.test(caller)) {
-    callStatus = "invalidPhone";
-    render();
-    return;
-  }
-  stopSample();
-  clearReservation();
-  callBusy = true;
-  render();
-  const language = agentLanguage;
-  const voice = selectedVoice[language];
-  try {
-    const response = await fetchJson("/demo/public/call", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ caller, language, voice }),
-    });
-    if (caller === callingNumber() && language === agentLanguage && voice === selectedVoice[agentLanguage]) {
-      reservation = response;
-      callStatus = "reservationReady";
-      expiryTimer = setTimeout(() => {
-        clearReservation("expired");
-        render();
-      }, response.expiresInSeconds * 1000);
-    }
-  } catch {
-    callStatus = "reservationError";
-  } finally {
-    callBusy = false;
-    render();
-  }
-});
+byId("wake").addEventListener("click", wake);
+byId("retry-voice").addEventListener("click", applyVoice);
 
 const tabs = [...document.querySelectorAll("[role=tab]")];
 function selectTab(tab) {
@@ -359,7 +331,7 @@ function selectTab(tab) {
     candidate.tabIndex = selected ? 0 : -1;
     byId(candidate.getAttribute("aria-controls")).hidden = !selected;
   }
-  if (tab.id === "tab-menu" && backend) void loadMenu();
+  if (tab.id !== "tab-live") picker.stop();
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => selectTab(tab));
@@ -375,7 +347,6 @@ tabs.forEach((tab, index) => {
     tabs[target].focus();
   });
 });
-byId("menu-load").addEventListener("click", loadMenu);
 
 setInterval(() => {
   if (backend && !document.hidden) void fetchJson("/demo/public").catch(() => {});

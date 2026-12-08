@@ -1,0 +1,41 @@
+// Lobos Pizza's fixed demo menu, copied from backend/src/domain/demoCatalog.ts.
+window.LOBOS_MENU = {
+  products: [
+    ["ref-cola-600","Coca-Cola 600ml",25,"refresco",true],
+    ["ref-cola-1500","Coca-Cola 1.5L",40,"refresco",true],
+    ["ref-cola-3000","Coca-Cola 3L",65,"refresco",true],
+    ["ref-pepsi-600","Pepsi 600ml",23,"refresco",true],
+    ["ref-pepsi-1500","Pepsi 1.5L",38,"refresco",true],
+    ["ref-pepsi-3000","Pepsi 3L",60,"refresco",true],
+    ["ref-manzana-600","Manzanita Sol 600ml",23,"refresco",true],
+    ["ref-toronja-600","Squirt Toronja 600ml",23,"refresco",false],
+    ["ref-naranja-600","Mirinda Naranja 600ml",23,"refresco",true],
+    ["ref-agua-600","Agua 600ml",15,"refresco",true],
+    ["ref-agua-1500","Agua 1.5L",25,"refresco",true],
+    ["pizza-pepperoni-ch","Pizza Pepperoni Chica",120,"pizza",true],
+    ["pizza-pepperoni-md","Pizza Pepperoni Mediana",165,"pizza",true],
+    ["pizza-pepperoni-gr","Pizza Pepperoni Grande",210,"pizza",true],
+    ["pizza-hawaiana-md","Pizza Hawaiana Mediana",160,"pizza",true],
+    ["pizza-hawaiana-gr","Pizza Hawaiana Grande",205,"pizza",true],
+    ["pizza-veggie-md","Pizza Vegetariana Mediana",158,"pizza",true],
+    ["pizza-bbq-gr","Pizza BBQ Pollo Grande",220,"pizza",true],
+    ["pizza-4quesos-md","Pizza Cuatro Quesos Mediana",175,"pizza",true],
+    ["alitas-6","Alitas x6",90,"alitas",true],
+    ["alitas-12","Alitas x12",165,"alitas",true],
+    ["extra-aderezo","Aderezo Ranch",12,"extra",true],
+    ["extra-jalap","Jalapeños",10,"extra",true],
+    ["extra-pan-ajo","Pan de ajo x4",35,"extra",true],
+    ["postre-brownie","Brownie con helado",55,"postre",true],
+    ["postre-choco","Volcán de chocolate",60,"postre",true]
+  ],
+  packages: [
+    ["pkg-1","Paquete 1 — Personal",145,[["pizza-pepperoni-ch",1],["ref-cola-600",1]],true],
+    ["pkg-2","Paquete 2 — Dúo",240,[["pizza-pepperoni-md",1],["ref-cola-1500",1]],true],
+    ["pkg-3","Paquete 3 — Familiar Básico",320,[["pizza-pepperoni-gr",1],["ref-cola-3000",1]],true],
+    ["pkg-4","Paquete 4 — Doble Pizza",370,[["pizza-pepperoni-md",1],["pizza-hawaiana-md",1],["ref-cola-1500",1]],true],
+    ["pkg-5","Paquete 5 — Fiesta",480,[["pizza-pepperoni-gr",1],["pizza-hawaiana-gr",1],["alitas-12",1],["ref-cola-3000",1]],true],
+    ["pkg-6","Paquete 6 — Combo Alitas",260,[["pizza-pepperoni-md",1],["alitas-6",1],["ref-cola-1500",1]],true],
+    ["pkg-7","Paquete 7 — Gran Fiesta",620,[["pizza-pepperoni-gr",2],["alitas-12",1],["ref-cola-3000",2]],true],
+    ["pkg-8","Paquete 8 — Vegetariano",285,[["pizza-veggie-md",1],["ref-agua-1500",1],["extra-pan-ajo",1]],true]
+  ],
+};

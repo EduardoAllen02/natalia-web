@@ -1,0 +1,60 @@
+.voice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 147px), 1fr));
+  gap: 10px;
+}
+.voice-tile {
+  padding: 10px 12px 12px;
+  min-width: 0;
+  border: 1px solid var(--voice-border, #e2d8e7);
+  border-radius: 14px;
+  background: var(--voice-surface, #fff);
+}
+.voice-tile.is-selected {
+  border-color: var(--voice-accent, #71478f);
+  background: var(--voice-selected, #f9f3fd);
+  box-shadow: 0 0 0 1px var(--voice-accent, #71478f);
+}
+.voice-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  cursor: pointer;
+  color: var(--voice-ink, #211924);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.voice-choice input {
+  appearance: auto;
+  margin: 0;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  accent-color: var(--voice-accent, #71478f);
+  cursor: pointer;
+}
+.voice-choice input:disabled { cursor: wait; }
+.voice-preview { display: flex; gap: 9px; align-items: center; margin-top: 4px; }
+.voice-play {
+  flex: 0 0 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--voice-accent, #71478f);
+  border: 1px solid var(--voice-border, #e2d8e7);
+  background: var(--voice-surface, #fff);
+}
+.voice-play:hover, .voice-play.is-playing { background: var(--voice-accent, #71478f); border-color: currentColor; color: #fff; }
+.voice-play::before { content: ""; width: 0; height: 0; border: 5px solid transparent; border-left: 9px solid currentColor; border-right: 0; margin-left: 3px; }
+.voice-play.is-playing::before { width: 4px; height: 11px; border: 0; border-left: 2px solid currentColor; border-right: 2px solid currentColor; margin-left: 0; box-sizing: content-box; }
+.voice-wave { display: flex; align-items: center; gap: 2px; width: 100%; height: 29px; overflow: hidden; }
+.voice-bar { flex: 1; min-width: 0; height: var(--amplitude, 7%); border-radius: 8px; background: var(--voice-wave, #b2a0bd); }
+.voice-bar.is-progress { background: var(--voice-accent, #71478f); }
+@media (max-width: 500px) {
+  .voice-wave { gap: 1px; }
+}
