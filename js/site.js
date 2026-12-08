@@ -11,6 +11,32 @@
   updateNav();
   window.addEventListener("scroll", updateNav, { passive: true });
 
+  var navToggle = document.querySelector(".nav-toggle");
+  var navContent = document.getElementById("nav-content");
+  if (navToggle && navContent) {
+    function closeNav() {
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+
+    navToggle.addEventListener("click", function () {
+      navToggle.setAttribute("aria-expanded", String(navToggle.getAttribute("aria-expanded") === "false"));
+    });
+    navContent.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeNav();
+    });
+    nav.addEventListener("focusout", function (event) {
+      if (!nav.contains(event.relatedTarget)) closeNav();
+    });
+    document.addEventListener("click", function (event) {
+      if (!nav.contains(event.target)) closeNav();
+    });
+    nav.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || navToggle.getAttribute("aria-expanded") !== "true") return;
+      closeNav();
+      navToggle.focus();
+    });
+  }
+
   var orders = [
     { id: "#1847", time: "20:34", customer: "Miguel A.", order: "Paquete 3 + Fanta 600 ml", type: "Recoger", total: "$260", source: "Natalia", state: "Preparando", className: "preparing" },
     { id: "#1846", time: "20:31", customer: "Laura G.", order: "2 pizzas grandes + Pepsi", type: "Entrega", total: "$680", source: "Natalia", state: "Confirmado", className: "confirmed" },

@@ -90,6 +90,8 @@ em, .call-heading h2 em, .cta-band h2 em {
 .nav-links { gap: 2px; }
 .nav-links a { padding: 10px 15px; border-radius: 999px; color: var(--nx-ink-2); font-size: 14.5px; transition: background-color 180ms ease, color 180ms ease; }
 .nav-links a:hover { background: #fff; color: var(--nx-ink); }
+.nav-content { display: contents; }
+.nav-toggle { display: none; }
 .call-heading .live-demo-link { margin-top: 16px; }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
@@ -226,6 +228,7 @@ em, .call-heading h2 em, .cta-band h2 em {
 .quote-note span { color: #b4b1b9; font-size: 14.5px; }
 .cta-assurance { color: #c5c2c9; font-size: 14.5px; }
 .calendly-panel { padding: 22px; border: 0; border-radius: var(--nx-r-lg); background: #fff; box-shadow: 0 50px 80px -40px #000; color: var(--nx-ink); }
+.calendly-link { display: none; }
 .form-heading span { color: var(--nx-ink-2); font-size: 12px; letter-spacing: 0.09em; }
 .form-heading strong { font: 500 26px/1.15 var(--font-head); letter-spacing: -0.02em; color: var(--nx-ink); }
 .contact-alt { width: min(1240px, calc(100% - 40px)); margin-top: 60px; padding-top: 0; border: 0; }
@@ -257,26 +260,208 @@ em, .call-heading h2 em, .cta-band h2 em {
   .nx-contact { padding: 40px 30px; }
   .nx-contact .contact-layout { grid-template-columns: 1fr; gap: 36px; }
 }
+@media (max-width: 980px) {
+  html { scroll-padding-top: 84px; }
+  .nav, .nav.scrolled { inset: 10px 0 auto; }
+  .nav-inner { padding: 5px 6px 5px 16px; gap: 8px; }
+  .nav .logo { display: inline-flex; align-items: center; min-height: 44px; font-size: 23px; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 13px;
+    border: 1px solid rgba(23, 21, 26, 0.16); border-radius: 999px;
+    background: #fff; color: var(--nx-ink); font: 600 14px/1 var(--font-body); cursor: pointer;
+  }
+  .nav-toggle[aria-expanded="true"] { background: var(--nx-ink); color: #fff; }
+  .nav-content {
+    display: none; position: absolute; inset: calc(100% + 8px) 0 auto; max-height: calc(100dvh - 82px);
+    overflow: auto; padding: 10px; border: 1px solid #e5e1e2; border-radius: 22px;
+    background: #fff; box-shadow: 0 20px 45px -24px rgba(23, 21, 26, 0.55);
+  }
+  .nav-toggle[aria-expanded="true"] + .nav-content { display: grid; gap: 8px; }
+  .nav-links { display: grid; margin-left: 0; }
+  .nav-links a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 12px; }
+  .nav-links a:hover { background: var(--nx-bg); }
+  .nav .btn-small { min-height: 44px; padding: 4px 12px; font-size: 14px; }
+  .nav .btn-small > span { width: 30px; height: 30px; margin: 0; }
+}
 @media (max-width: 720px) {
   .nav-inner, .nx-hero-grid, .nx-contact, .contact-alt { width: calc(100% - 32px); }
-  .nav-inner { padding-left: 20px; }
-  .nx-hero { padding: 100px 0 30px; }
-  .nx-stage { min-height: 540px; border-radius: 30px; }
-  .nx-call { left: 14px; top: 14px; }
-  .nx-done { right: 14px; bottom: 96px; font-size: 13.5px; }
-  .nx-niches { left: 14px; right: 14px; bottom: 14px; padding: 6px; }
-  .nx-niches button { font-size: 12.5px; min-height: 44px; }
-  .nx-note { display: none; }
-  .nx-quote-card { grid-template-columns: 1fr; gap: 6px; padding: 34px 26px 40px; border-radius: 30px; }
-  .nx-quote-mark { font-size: 110px; height: 50px; }
-  .nx-contact { padding: 34px 20px; border-radius: 30px; }
+  main h2, .faq-intro h2, .cta-band h2 { font-size: clamp(32px, 8.6vw, 46px); }
+  main em, .call-heading h2 em, .cta-band h2 em {
+    color: color-mix(in srgb, var(--nx-a-ink) 92%, var(--nx-ink)); background: none;
+  }
+  .nx-on-dark h2 em { color: var(--nx-a-soft); }
+  .carousel-hint, .nx-example, .footer-links div > span, .footer-bottom, .footer-credit, .footer-legal a {
+    color: var(--nx-ink-2);
+  }
+  .btn { min-height: 48px; padding: 6px 12px; line-height: 1.2; white-space: normal; }
+  .btn > span { flex: none; width: 30px; height: 30px; margin: 0 -6px 0 0; }
+
+  .nx-hero { padding: 86px 0 22px; }
+  .nx-hero-grid { gap: 20px; }
+  .nx-hero-copy { gap: 15px; padding: 0; }
+  .nx-hero h1 { font-size: clamp(35px, 10.2vw, 54px); line-height: 1.02; text-wrap: wrap; }
+  .nx-hero h1 em { display: block; font-size: 1em; margin-right: 0; }
+  .nx-hero .nx-eyebrow { font-size: 11px; line-height: 1.3; }
+  .nx-hero .nx-lead { line-height: 1.45; }
+  .nx-actions { gap: 7px; }
+  .nx-actions .btn { gap: 6px; padding-inline: 9px; font-size: 14px; }
+  .nx-actions .btn > span { width: 18px; height: 18px; margin: 0; background: none; color: inherit; }
+  .nx-proof { gap: 5px; }
+  .nx-pill { gap: 5px; padding: 4px 8px; font-size: 12px; white-space: normal; }
+  .nx-pill::before { flex: none; width: 5px; height: 5px; }
+
+  .nx-stage {
+    display: grid; grid-template-rows: auto auto minmax(56px, 1fr) auto; gap: 10px;
+    min-height: 350px; padding: 12px; border-radius: 24px;
+  }
+  .nx-stage .nx-float, .nx-note { position: relative; inset: auto; animation: none; }
+  .nx-note { justify-self: end; padding: 4px 9px; background: rgba(255, 255, 255, 0.82); }
+  .nx-call {
+    width: min(100%, 305px); gap: 7px; padding: 11px; border-radius: 19px;
+    background: rgba(255, 255, 255, 0.93); backdrop-filter: none;
+  }
+  .nx-call header { gap: 8px; }
+  .nx-call .nx-ico { width: 32px; height: 32px; }
+  .nx-call .nx-ico.is-accent { background: var(--nx-a-ink); }
+  .nx-wave { height: 20px; }
+  .nx-call .nx-bubble { max-width: 100%; padding: 6px 9px; background: var(--nx-a-soft); }
+  .nx-done {
+    align-self: end; justify-self: end; max-width: 100%; gap: 7px;
+    padding: 6px 10px 6px 6px; font-size: 13.5px; line-height: 1.25;
+  }
+  .nx-done .nx-ico { width: 27px; height: 27px; }
+  .nx-done .nx-ico svg { width: 15px; height: 15px; }
+  .nx-niches {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, .7fr);
+    gap: 2px; padding: 4px; background: rgba(255, 255, 255, 0.92); backdrop-filter: none;
+  }
+  .nx-niches button { padding: 0 2px; font-size: 12.5px; line-height: 1.15; }
+
+  .live-call, .capabilities, .how, .faq { padding: 34px 0; }
+  .call-heading { text-align: left; }
+  .call-heading > p { margin-top: 12px; color: var(--nx-ink-2); line-height: 1.5; }
+  .call-heading .live-demo-link { margin-top: 12px; }
+  .call-showcase { margin-top: 17px; }
+  .call-switcher {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, .7fr);
+    width: 100%; margin-bottom: 6px; padding: 5px; gap: 2px; overflow: visible;
+    background: rgba(255, 255, 255, 0.86);
+  }
+  .call-switcher button { min-height: 44px; padding: 0 2px; font-size: 13px; white-space: normal; line-height: 1.15; }
+  .call-switcher button:focus-visible { outline-color: var(--nx-a-ink); outline-offset: 1px; }
+  .call-track { padding-bottom: 12px; }
+  .call-card { grid-template-rows: auto auto 1fr; border-radius: 24px; }
+  .nc-top { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 14px; }
+  .nc-play {
+    display: inline-flex; justify-self: start; align-items: center; gap: 9px;
+    min-height: 44px; padding: 3px 12px 3px 3px; border-radius: 999px;
+    background: #fff; color: var(--call-ink);
+  }
+  .nc-play-btn, .call-slide.done .nc-check, .nc-steps li.on i { background: var(--call-ink); }
+  .nc-play-btn { width: 40px; height: 40px; }
+  .nc-play-text {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+    white-space: normal; text-align: left; font: 600 14px/1.2 var(--font-body);
+  }
+  .nc-play-text small { display: none; }
+  .nc-play:focus-visible { outline-color: var(--call-ink); outline-offset: 2px; }
+  .nc-wave-row { gap: 8px; }
+  .nc-wave { height: 16px; }
+  .nc-time { font-size: 14px; }
+  .nc-convo, .nc-bottom { padding: 12px 14px; }
+  .nc-convo-head { gap: 6px; padding-bottom: 8px; }
+  .nc-status { gap: 5px; padding: 4px 8px; white-space: normal; }
+  .nc-status::before { flex: none; }
+  .nc-transcript { height: clamp(176px, 48vw, 215px); gap: 6px; padding-top: 8px; mask-image: linear-gradient(to bottom, transparent 0, #000 14px); }
+  .nc-msg { max-width: 94%; }
+  .nc-who { color: #546164; }
+  .nc-result { margin-top: 2px; padding: 10px 12px; }
+  .call-industry-strip { width: 100%; margin-top: 14px; padding-top: 12px; gap: 8px; }
+  .call-industry-tags { align-items: center; }
+  .call-industry-tags span, .call-industry-tags a { flex: 0 1 auto; min-height: 30px; padding: 4px 9px; }
+  .call-industry-tags a { min-height: 44px; }
+
+  .nx-quote { padding: 12px 0; }
+  .nx-quote-card { grid-template-columns: 1fr; gap: 1px; padding: 21px 20px; border-radius: 24px; }
+  .nx-quote-mark { font-size: 76px; height: 26px; }
+  .nx-quote figcaption { gap: 2px 8px; margin-top: 14px; font-size: 14px; }
+  .nx-quote-card .nx-orb { opacity: 0.35; }
+
+  .capabilities-intro, .nx-head { margin-bottom: 20px; }
+  .operations-layout { gap: 12px; }
+  .feature-panel, .dashboard-card { order: initial; border-radius: 24px; }
+  .feature-panel { padding: 20px; }
+  .feature-panel-head, .feature-lead { margin-bottom: 14px; }
+  .feature-panel h3 { margin-bottom: 8px; font-size: 25px; }
+  .sector-badge { background: var(--nx-a-soft); color: var(--nx-a-ink); }
+  .panel-index { display: none; }
+  .feature-list { gap: 0; }
+  .feature-list li { padding: 10px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0; background: none; }
+  .feature-list li:last-child { padding-bottom: 0; }
+  .feature-check { background: var(--nx-a-soft); color: var(--nx-a-ink); }
+  .feature-list strong { margin-bottom: 1px; }
+  .dashboard-card { min-width: 0; border-width: 4px; }
+  .mobile-integration-summary { padding: 16px; }
+  .mobile-integration-summary ol { gap: 8px; margin-top: 10px; }
+  .mobile-integration-summary li { padding: 6px 0; border: 0; background: none; }
+  .mobile-integration-summary li strong { font-size: 15px; }
+  .mobile-integration-summary li small { color: #536366; font-size: 13px; }
+  .integration-expand { min-height: 44px; margin-top: 9px; border-radius: 999px; font-size: 14px; }
+  .dashboard-card.mobile-expanded .desktop-pos-detail { overflow-wrap: anywhere; }
+  .nx-example { margin-top: 9px; text-align: left; }
+
+  .nx-head { gap: 10px; }
+  .nx-head .eyebrow { margin: 0 0 10px; }
+  .nx-steps { gap: 8px; }
+  .nx-step {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start;
+    padding: 16px; gap: 12px; border-radius: 20px;
+  }
+  .nx-step-n {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--nx-a-soft); color: var(--nx-a-ink); font: 600 13px/1 var(--font-body); letter-spacing: 0;
+  }
+  .nx-step.nx-dark .nx-step-n { color: var(--nx-a-ink); }
+  .nx-step h3 { margin-bottom: 4px; font-size: 22px; }
+  .nx-step .nx-mini { display: none; }
+
+  .faq-layout { gap: 14px; }
+  .faq-intro > .eyebrow { margin: 0 0 10px; font-size: 12px; }
+  .faq-intro > p { margin-top: 10px; font-size: 16px; }
+  .faq-contact-link { min-height: 44px; margin-top: 5px; }
+  .faq-list { gap: 7px; }
+  .faq-list details { border-radius: 18px; }
+  .faq-list summary { min-height: 47px; padding: 12px 49px 12px 14px; font-size: 16px; }
+  .faq-list summary::after { right: 10px; width: 29px; height: 29px; margin-top: -14.5px; font-size: 17px; }
+  .faq-list details[open] summary::after { background: var(--nx-a-ink); }
+  .faq-list details p { padding: 0 14px 14px; font-size: 15px; }
+
+  .cta-band { padding: 24px 0; }
+  .nx-contact { padding: 22px 16px; border-radius: 24px; }
+  .nx-contact .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .cta-band .cta-inner { text-align: left; }
-  .live-call, .capabilities, .how, .faq { padding: 44px 0; }
-  .faq-list summary { padding: 20px 64px 20px 20px; font-size: 17px; }
-  .faq-list details p { padding: 0 20px 22px; }
-  .contact-form { padding: 24px 20px; }
-  .btn { min-height: 52px; }
-  .dashboard-card { border-width: 5px; }
+  .cta-band .cta-inner > p:not(.eyebrow) { margin: 12px 0; font-size: 16px; }
+  .quote-note { margin-top: 12px; padding: 12px; border-radius: 16px; }
+  .cta-assurance { margin-top: 12px; gap: 4px 10px; font-size: 13px; }
+  .calendly-panel { padding: 14px; border-radius: 18px; }
+  .calendly-panel .calendly-inline-widget { display: none !important; }
+  .calendly-link { display: inline-flex; }
+  .form-heading strong { font-size: 22px; }
+  .contact-alt { justify-items: stretch; margin-top: 30px; gap: 12px; text-align: left; }
+  .contact-alt-heading { align-items: flex-start; }
+  .contact-form { min-width: 0; padding: 16px; border-radius: 22px; }
+  .contact-form .btn { min-width: 0; }
+  .contact-form input:focus-visible, .contact-form select:focus-visible { outline: 2px solid var(--nx-a-ink); outline-offset: 2px; }
+  .footer, .footer-inner { padding-block: 20px; }
+  .footer-inner { gap: 18px; }
+  .footer-links { gap: 12px; }
+  .footer-links div, .footer-legal { gap: 2px; }
+  .footer-links a, .footer-legal a { display: flex; align-items: center; min-height: 34px; overflow-wrap: anywhere; }
+  .nx-natem { min-height: 44px; }
+}
+@media (max-width: 365px) {
+  .nx-actions { width: 100%; flex-direction: column; align-items: stretch; }
+  .nx-actions .btn { justify-content: space-between; padding-inline: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nx-float, .nx-wave i { animation: none; }
@@ -289,7 +474,3 @@ em, .call-heading h2 em, .cta-band h2 em {
 /* Las flechas quedan fuera de la tarjeta para no tapar el reproductor ni la conversación. */
 .carousel-arrow-prev { left: max(calc((100% - 100vw) / 2 + 10px), calc((100% - var(--slide-width)) / 2 - 68px)); }
 .carousel-arrow-next { right: max(calc((100% - 100vw) / 2 + 10px), calc((100% - var(--slide-width)) / 2 - 68px)); }
-@media (max-width: 720px) {
-  .nx-niches { grid-template-columns: 1.3fr 0.9fr 1.2fr 0.8fr; gap: 2px; }
-  .nx-niches button { font-size: 12px; padding: 0 4px; }
-}

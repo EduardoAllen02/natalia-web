@@ -275,6 +275,7 @@
       if (control.dataset.mode === mode) return;
       control.dataset.mode = mode;
       control.setAttribute("aria-pressed", mode === "mute" ? "true" : "false");
+      control.setAttribute("aria-label", PLAY_COPY[mode][0]);
       control.title = PLAY_COPY[mode][0];
       control.querySelector(".nc-play-btn").innerHTML = ICONS[mode];
       control.querySelector("b").textContent = PLAY_COPY[mode][0];
@@ -389,7 +390,7 @@
             '<span class="nc-icon" aria-hidden="true">' + call.icon + '</span>' +
             '<div><strong>' + call.title + '</strong><small>' + call.subtitle + '</small></div>' +
           '</div>' +
-          '<button class="nc-play" type="button" aria-pressed="false">' +
+          '<button class="nc-play" type="button" aria-pressed="false" tabindex="-1">' +
             '<span class="nc-play-btn"></span>' +
             '<span class="nc-play-text"><b></b><small></small></span>' +
           '</button>' +
@@ -634,7 +635,9 @@
     var changed = slide !== activeSlide;
     activeRealIndex = Number(slide.dataset.realIndex);
     allSlides.forEach(function (item) {
-      item.classList.toggle("active", item === slide);
+      var active = item === slide;
+      item.classList.toggle("active", active);
+      item.querySelector(".nc-play").tabIndex = active ? 0 : -1;
       if (item !== slide && item === activeSlide) {
         item.classList.remove("speaking");
         var oldStatus = item.querySelector(".nc-status");
@@ -740,8 +743,8 @@
       if (started) return;
       started = true;
       if (activeSlide) playTranscript(activeSlide, CALLS[activeRealIndex]);
-    }, { threshold: 0.3 });
-    startObserver.observe(liveCallSection);
+    }, { threshold: 0.15 });
+    startObserver.observe(carousel);
   } else {
     started = true;
   }

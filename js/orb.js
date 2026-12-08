@@ -180,6 +180,7 @@ function mount(stage) {
     camera.updateProjectionMatrix();
     group.scale.setScalar(Math.min(1, (w / h) * 1.02));
     group.position.set(0.2 * (w / h), 0.05, 0);
+    if (reduced) requestAnimationFrame(frame);
   }
   new ResizeObserver(resize).observe(stage);
   resize();
@@ -205,15 +206,25 @@ function mount(stage) {
   }
 
   let visible = true;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (reduced && visible) requestAnimationFrame(frame);
+  }).observe(stage);
+  if (reduced) {
+    new MutationObserver(() => {
+      if (visible) requestAnimationFrame(frame);
+    }).observe(root, { attributes: true, attributeFilter: ["style"] });
+  }
 
   function frame(ms) {
-    const t = ms / 1000;
+    const t = reduced ? 0 : ms / 1000;
     if (visible) {
       colors();
       for (const m of [body, pale, deep, wire]) m.uniforms.uTime.value = t;
-      pointer.x += (pointer.tx - pointer.x) * 0.04;
-      pointer.y += (pointer.ty - pointer.y) * 0.04;
+      if (!reduced) {
+        pointer.x += (pointer.tx - pointer.x) * 0.04;
+        pointer.y += (pointer.ty - pointer.y) * 0.04;
+      }
       group.rotation.y = pointer.x * 0.35;
       group.rotation.x = pointer.y * 0.2;
       // La esfera "habla": la deformación sube y baja como una voz.
@@ -231,7 +242,7 @@ function mount(stage) {
     }
     if (!reduced) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (!reduced) requestAnimationFrame(frame);
 }
 
 document.querySelectorAll(".nx-stage").forEach(mount);
