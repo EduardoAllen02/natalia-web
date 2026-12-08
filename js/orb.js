@@ -8,7 +8,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Mismos tonos que CALLS en call-carousel.js (accent, soft, ink).
 const NICHES = [
-  { accent: [211, 123, 39], soft: [255, 241, 226], ink: [150, 80, 24], done: "Pedido enviado a cocina", line: "Lobos Pizza y Snacks, buenas tardes. ¿En qué le puedo ayudar?", from: "Restaurante" },
+  { accent: [211, 123, 39], soft: [255, 241, 226], ink: [150, 80, 24], done: "Pedido enviado a cocina", line: "¡Bienvenido a Lobos Pizza! ¿Qué desea ordenar hoy?", from: "Restaurante" },
   { accent: [57, 121, 201], soft: [234, 242, 252], ink: [36, 89, 150], done: "Cita registrada y confirmada", line: "Clínica Horizonte, buenas tardes. ¿Con quién tengo el gusto?", from: "Clínica" },
   { accent: [47, 152, 114], soft: [231, 246, 239], ink: [33, 108, 82], done: "Caso creado y asignado a soporte", line: "Nova Atención, buenas tardes. ¿En qué le ayudo?", from: "Call center" },
   { accent: [7, 157, 162], soft: [226, 247, 247], ink: [10, 85, 88], done: "Diagnóstico programado", line: "Taller Motor Norte, buenas tardes. ¿En qué le podemos ayudar?", from: "Taller" },

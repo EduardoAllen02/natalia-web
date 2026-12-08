@@ -8,7 +8,7 @@
       "industry": "restaurante",
       "index": 1,
       "slug": "saludo",
-      "text": "Buenas tardes, gracias por llamar a Lobos Pizza y Snacks. ¿En qué le puedo ayudar?",
+      "text": "¡Bienvenido a Lobos Pizza! ¿Qué desea ordenar hoy?",
       "file": "audio/demos/restaurante/natalia-01-saludo.mp3"
     },
     {

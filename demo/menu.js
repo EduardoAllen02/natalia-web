@@ -1,5 +1,6 @@
 // Lobos Pizza's fixed demo menu, copied from backend/src/domain/demoCatalog.ts.
 window.LOBOS_MENU = {
+  euroCentsPerPeso: 5,
   products: [
     ["ref-cola-600","Coca-Cola 600ml",25,"refresco",true],
     ["ref-cola-1500","Coca-Cola 1.5L",40,"refresco",true],

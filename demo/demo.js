@@ -16,7 +16,7 @@ const COPY = {
     starting: "Iniciando la demo…", ready: "La demo está lista.", wakeError: "La demo está tardando más de lo habitual. Intenta otra vez.",
     sampleError: "No se pudo reproducir la muestra. Intenta otra vez.", voiceError: "Por ahora no hay voces disponibles en este idioma.",
     saving: "Aplicando la voz…", callReady: "La voz seleccionada está lista para las llamadas nuevas.", selectionError: "No se pudo aplicar la voz.",
-    menuKicker: "Menú de la casa", menuDescription: "Precios en pesos mexicanos", packages: "Paquetes", unavailable: "Agotado",
+    menuKicker: "Menú de la casa", menuDescription: "Precios en pesos mexicanos", menuEuros: "Precios en euros", packages: "Paquetes", unavailable: "Agotado",
     pizza: "Pizzas", alitas: "Alitas", refresco: "Bebidas", extra: "Acompañamientos", postre: "Postres",
     integrationsStart: "¿Qué pasa", during: "durante", integrationsJoin: "y", after: "después", integrationsEnd: "de la llamada?",
     duringHeading: "Durante la llamada", afterHeading: "Después de la llamada", voiceWorkTitle: "Atención y confirmación",
@@ -39,7 +39,7 @@ const COPY = {
     starting: "Starting the demo…", ready: "The demo is ready.", wakeError: "The demo is taking longer than usual. Try again.",
     sampleError: "The sample couldn’t play. Try again.", voiceError: "Voices for this language are unavailable right now.",
     saving: "Applying the voice…", callReady: "The selected voice is ready for new calls.", selectionError: "Couldn’t apply the selected voice.",
-    menuKicker: "House menu", menuDescription: "Prices in Mexican pesos", packages: "Pizza deals", unavailable: "Sold out",
+    menuKicker: "House menu", menuDescription: "Prices in Mexican pesos", menuEuros: "Prices in euros", packages: "Pizza deals", unavailable: "Sold out",
     pizza: "Pizzas", alitas: "Chicken wings", refresco: "Drinks", extra: "Sides", postre: "Desserts",
     integrationsStart: "What happens", during: "during", integrationsJoin: "and", after: "after", integrationsEnd: "the call?",
     duringHeading: "During the call", afterHeading: "After the call", voiceWorkTitle: "Answering and confirming",
@@ -62,7 +62,7 @@ const COPY = {
     starting: "Avvio della demo…", ready: "La demo è pronta.", wakeError: "L’avvio sta richiedendo più tempo. Riprova tra poco.",
     sampleError: "Impossibile riprodurre l’anteprima. Riprova.", voiceError: "Le voci per questa lingua non sono disponibili al momento.",
     saving: "Impostazione della voce…", callReady: "La voce scelta è pronta per le nuove chiamate.", selectionError: "Impossibile impostare la voce.",
-    menuKicker: "Menu della casa", menuDescription: "Prezzi in pesos messicani", packages: "Menu pizza", unavailable: "Esaurito",
+    menuKicker: "Menu della casa", menuDescription: "Prezzi in pesos messicani", menuEuros: "Prezzi in euro", packages: "Menu pizza", unavailable: "Esaurito",
     pizza: "Pizze", alitas: "Alette di pollo", refresco: "Bevande", extra: "Contorni", postre: "Dolci",
     integrationsStart: "Cosa succede", during: "durante", integrationsJoin: "e", after: "dopo", integrationsEnd: "la chiamata?",
     duringHeading: "Durante la chiamata", afterHeading: "Dopo la chiamata", voiceWorkTitle: "Risposta e conferma",
@@ -116,7 +116,7 @@ let callStatus = "";
 let phone;
 let selectionNumber = 0;
 let selections = Promise.resolve();
-let lastMenuLanguage;
+let lastMenuPresentation;
 
 const text = key => COPY[siteLanguage][key] ?? "";
 const voiceName = ({ label, key }) => {
@@ -127,7 +127,7 @@ const voiceName = ({ label, key }) => {
 
 const picker = new VoicePicker(byId("demo-voices"), {
   labels: () => ({ play: text("play"), stop: text("stop") }),
-  fetchSample: (language, voice) => fetch(`${API}/demo/public/sample?${new URLSearchParams({ language, voice })}`, {
+  fetchSample: (language, voice) => fetch(`${API}/demo/public/sample?${new URLSearchParams({ language, voice, v: "lobos-production" })}`, {
     signal: AbortSignal.timeout(15000),
   }),
   onSelect: voice => {
@@ -168,8 +168,10 @@ function render() {
     byId("phone-link").href = `tel:${phone}`;
     byId("phone-link").textContent = `${text("call")} ${phone.replace(/^(\+52)(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}`;
   }
-  if (siteLanguage !== lastMenuLanguage) {
-    lastMenuLanguage = siteLanguage;
+  const menuPresentation = `${siteLanguage}/${agentLanguage}`;
+  if (menuPresentation !== lastMenuPresentation) {
+    lastMenuPresentation = menuPresentation;
+    byId("menu-currency").textContent = text(agentLanguage === "it" ? "menuEuros" : "menuDescription");
     renderMenu();
   }
 }
@@ -249,9 +251,11 @@ function localName(product) {
 }
 
 function formatPrice(price) {
+  const euros = agentLanguage === "it";
+  const amount = euros ? Math.round(price * window.LOBOS_MENU.euroCentsPerPeso) / 100 : price;
   return new Intl.NumberFormat(LOCALES[siteLanguage], {
-    style: "currency", currency: "MXN", maximumFractionDigits: 2, minimumFractionDigits: 0, currencyDisplay: "narrowSymbol",
-  }).format(price);
+    style: "currency", currency: euros ? "EUR" : "MXN", maximumFractionDigits: 2, minimumFractionDigits: 0, currencyDisplay: "narrowSymbol",
+  }).format(amount);
 }
 
 function menuGroup(title, items) {

@@ -6,7 +6,7 @@
     {
       tab: "Restaurante",
       icon: "R",
-      title: "Lobos Pizza y Snacks",
+      title: "Lobos Pizza",
       subtitle: "Restaurante · Pedido telefónico",
       accent: "#d37b27",
       soft: "#fff1e2",
@@ -17,7 +17,7 @@
       tags: ["Punto de venta", "Cocina", "Seguimiento"],
       facts: ["Consulta el menú", "Aplica cambios", "Confirma y registra"],
       script: [
-        { who: "agente", text: "Buenas tardes, gracias por llamar a Lobos Pizza y Snacks. ¿En qué le puedo ayudar?" },
+        { who: "agente", text: "¡Bienvenido a Lobos Pizza! ¿Qué desea ordenar hoy?" },
         { who: "cliente", text: "Hola, sí. Quiero un paquete tres con Pepsi de tres litros." },
         { who: "agente", text: "Claro. ¿Va a pasar por él o se lo enviamos?" },
         { who: "cliente", text: "Para recoger. Oiga, ¿tienen refresco de naranja?" },
@@ -104,7 +104,7 @@
   ];
   var VOICE_FILES = [
     [
-      "natalia-01-saludo.mp3",
+      "natalia-01-saludo.mp3?v=lobos-production",
       "natalia-02-modalidad.mp3",
       "natalia-03-existencia.mp3",
       "natalia-04-confirmacion.mp3",
