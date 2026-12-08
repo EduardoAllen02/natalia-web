@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Natalia, Natem’s AI voice receptionist, on a live call in Spanish or Italian.">
+  <meta name="theme-color" content="#f5f2ee">
+  <link rel="canonical" href="https://natem-ai.com/natalia/demo/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Instrument+Serif:ital@1&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./demo.js" defer></script>
+  <title>Try Natalia live | Natem</title>
+</head>
+<body>
+  <header class="nav">
+    <a class="natem" href="https://natem-ai.com/" aria-label="Natem">Natem</a>
+    <a class="natalia" href="https://natem-ai.com/natalia/" aria-label="Natalia">Natal<em>ia</em></a>
+    <div class="languages">
+      <fieldset class="agent-lang">
+        <legend data-copy="agentLanguage">Call language</legend>
+        <div class="segments">
+          <label><input name="agent-language" type="radio" value="es" checked><span>Español</span></label>
+          <label><input name="agent-language" type="radio" value="it"><span>Italiano</span></label>
+        </div>
+      </fieldset>
+      <label class="site-lang"><span data-copy="siteLanguage">Site</span>
+        <select id="site-language">
+          <option value="en">English</option>
+          <option value="it">Italiano</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1><span data-copy="heroStart">Call</span> <em>Natalia.</em></h1>
+        <p class="lead" data-copy="heroDescription">Natalia is an AI receptionist that answers calls and records orders, appointments or enquiries in the tools you already use.</p>
+      </div>
+      <div class="example">
+        <div class="example-inner">
+          <span class="phone-icon" aria-hidden="true">↗</span>
+          <div><h2>Lobos Pizza</h2><p data-copy="restaurantDescription">Try a restaurant call. Ask about the menu or place a test order.</p></div>
+        </div>
+        <p class="example-question" id="sample-question" lang="es">«¿Cuánto cuesta el paquete número uno?»</p>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Live demo">
+      <button type="button" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true" data-copy="liveTab">Live call</button>
+      <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1" data-copy="menuTab">Menu</button>
+      <button type="button" role="tab" id="tab-integrations" aria-controls="panel-integrations" aria-selected="false" tabindex="-1" data-copy="integrationsTab">Integrations</button>
+    </div>
+
+    <section class="panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" tabindex="0">
+      <div class="live-panel">
+        <div class="controls">
+          <div class="step">
+            <h2 data-copy="wakeTitle">Start the demo</h2>
+            <p data-copy="wakeDescription">The service may take about a minute to start.</p>
+            <button type="button" class="button primary" id="wake" data-copy="wakeButton">Start demo</button>
+            <p class="status" id="backend-status" role="status"></p>
+          </div>
+          <div class="step">
+            <h2 data-copy="voiceTitle">Choose a voice</h2>
+            <p data-copy="voiceDescription">Play a sample before you call.</p>
+            <div class="voice-controls">
+              <select id="voice" aria-label="Voice" disabled></select>
+              <button type="button" class="button" id="preview" disabled data-copy="preview">Play sample</button>
+            </div>
+            <p class="status" id="voice-status" role="status"></p>
+          </div>
+        </div>
+        <div class="call-card">
+          <h2 data-copy="callTitle">Call Natalia</h2>
+          <p data-copy="phoneHelp">Enter the number you’ll call from, with the country code. This matches your language and voice to the incoming call.</p>
+          <form id="call-form">
+            <label for="caller" data-copy="phoneLabel">Your calling number</label>
+            <input id="caller" name="caller" type="tel" inputmode="tel" autocomplete="tel" maxlength="26" placeholder="+41 79 123 45 67" required disabled>
+            <button type="submit" class="button primary" id="prepare" data-copy="prepare" disabled>Get ready to call</button>
+          </form>
+          <div id="dial" hidden>
+            <a id="phone-link" class="button primary"></a>
+            <p class="international" data-copy="international">Mexican test number. Your carrier may charge for an international call.</p>
+          </div>
+          <p class="status" id="call-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" hidden>
+      <h2 data-copy="menuTitle">Lobos Pizza menu</h2>
+      <p class="subhead" data-copy="menuDescription">The same catalogue Natalia uses in the call. Prices are in Mexican pesos.</p>
+      <button type="button" class="button primary" id="menu-load" data-copy="loadMenu">Load menu</button>
+      <p class="status" id="menu-status" role="status"></p>
+      <div id="menu"></div>
+    </section>
+
+    <section class="panel" id="panel-integrations" role="tabpanel" aria-labelledby="tab-integrations" tabindex="0" hidden>
+      <h2 data-copy="integrationsTitle">What happens after the call?</h2>
+      <div class="integration-grid">
+        <article class="integration">
+          <h3 data-copy="posTitle">Point of sale</h3>
+          <p data-copy="posDescription">In this demo, Natalia checks the menu, reads back the order and records it in a test point of sale after you confirm.</p>
+        </article>
+        <article class="integration">
+          <h3 data-copy="crmTitle">CRM and database</h3>
+          <p data-copy="crmDescription">Send structured customer details and call summaries to the system your team already uses.</p>
+        </article>
+        <article class="integration">
+          <h3 data-copy="messagingTitle">WhatsApp and email</h3>
+          <p data-copy="messagingDescription">Send a confirmation to a customer or notify the team after a call.</p>
+        </article>
+        <article class="integration">
+          <h3 data-copy="calendarTitle">Calendar</h3>
+          <p data-copy="calendarDescription">Check availability and book appointments or callbacks.</p>
+        </article>
+      </div>
+      <a class="button" href="https://natem-ai.com/natalia/" data-copy="learnMore">See what Natalia can do ↗</a>
+    </section>
+    <noscript><p>Enable JavaScript to prepare the call and preview a voice.</p></noscript>
+  </main>
+
+  <footer><a href="https://natem-ai.com/">Natem</a><a href="https://natem-ai.com/natalia/">Natalia</a></footer>
+</body>
+</html>

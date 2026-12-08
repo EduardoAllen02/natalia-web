@@ -90,6 +90,7 @@ em, .call-heading h2 em, .cta-band h2 em {
 .nav-links { gap: 2px; }
 .nav-links a { padding: 10px 15px; border-radius: 999px; color: var(--nx-ink-2); font-size: 14.5px; transition: background-color 180ms ease, color 180ms ease; }
 .nav-links a:hover { background: #fff; color: var(--nx-ink); }
+.call-heading .live-demo-link { margin-top: 16px; }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .nx-hero { padding: 128px 0 46px; }
